@@ -109,7 +109,7 @@ test("no personal data or local paths in shipped files", () => {
   const names = [[110,111,98,108,101], [98,114,111,119,110], [118,97,110,101,115,115,97], [115,97,114,97,98,101,116,104], [105,115,97,97,99]].map((c) => String.fromCharCode(...c));
   const bad = { test: (s) => [...words, ...names].some((w) => s.toLowerCase().includes(w.toLowerCase())), match: (s) => [...words, ...names].filter((w) => s.toLowerCase().includes(w.toLowerCase())) };
   const walk = (d) => readdirSync(new URL("../" + d, import.meta.url), { withFileTypes: true }).flatMap((x) => (x.isDirectory() ? walk(d + x.name + "/") : [d + x.name]));
-  for (const f of ["src/", "data/", "demo/", "aliases/"].flatMap((d) => (existsSync(new URL("../" + d, import.meta.url)) ? walk(d) : []))) {
+  for (const f of ["src/", "data/", "demo/", "aliases/", "tests/", "tools/"].flatMap((d) => (existsSync(new URL("../" + d, import.meta.url)) ? walk(d) : []))) {
     const t = readFileSync(new URL("../" + f, import.meta.url), "utf8");
     assert.ok(!bad.test(t), `personal data in ${f}: ${bad.match(t)[0]}`);
   }
