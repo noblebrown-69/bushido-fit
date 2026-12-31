@@ -105,7 +105,7 @@ test("theme contract defines every variable", () => {
 });
 
 test("no personal data or local paths in shipped files", () => {
-  const words = ["/home/", "drop" + "box", "@gm" + "ail", "ts." + "net", "tail" + "scale"];
+  const words = ["/ho" + "me/", "drop" + "box", "@gm" + "ail", "ts." + "net", "tail" + "scale"];
   const names = [[110,111,98,108,101], [98,114,111,119,110], [118,97,110,101,115,115,97], [115,97,114,97,98,101,116,104], [105,115,97,97,99]].map((c) => String.fromCharCode(...c));
   const bad = { test: (s) => [...words, ...names].some((w) => s.toLowerCase().includes(w.toLowerCase())), match: (s) => [...words, ...names].filter((w) => s.toLowerCase().includes(w.toLowerCase())) };
   const walk = (d) => readdirSync(new URL("../" + d, import.meta.url), { withFileTypes: true }).flatMap((x) => (x.isDirectory() ? walk(d + x.name + "/") : [d + x.name]));
