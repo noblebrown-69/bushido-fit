@@ -1,0 +1,15 @@
+{
+  "note": "Neutral examples of how an app configures progression. Apps own their real settings.",
+  "double-progression": {
+    "progression": { "kind": "double", "compoundReps": [6, 12], "isolationReps": [10, 15], "missRule": { "sessions": 2, "cutPct": [5, 10] } },
+    "dropSets": { "allowed": "cable" }
+  },
+  "linear-5x5": {
+    "progression": { "kind": "linear", "linear": { "sets": 5, "reps": 5, "addUpper": 5, "addLower": 10, "failSessions": 3, "failCutPct": 10 } },
+    "dropSets": { "allowed": "none" }
+  },
+  "volume-only": {
+    "progression": { "kind": "none" },
+    "volume": { "primary": 1.0, "secondary": 0.5 }
+  }
+}

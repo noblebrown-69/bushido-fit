@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bushido Fit demo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../src/theme.css">
+<link rel="modulepreload" href="../src/bushido.js">
+<link rel="modulepreload" href="../src/core.js">
+<link rel="modulepreload" href="../src/bodymap.js">
+<link rel="preload" href="../data/exercises.json" as="fetch" crossorigin>
+<link rel="preload" href="../data/muscles.json" as="fetch" crossorigin>
+<link rel="preload" href="../data/bodymap.json" as="fetch" crossorigin>
+<link rel="preload" href="../data/steps/manifest.json" as="fetch" crossorigin>
+<style>
+  body { margin: 0; background: #fafafa; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  .themes { display: flex; gap: 8px; margin-bottom: 12px; font: 14px system-ui; }
+  /* Neutral sample skins: they only set the contract variables. */
+  .bf-root[data-bf-theme="night"] { --bf-bg:#0f1115; --bf-surface:#1a1d24; --bf-ink:#ececf1; --bf-muted:#9a9aa6; --bf-accent:#d4a72c; --bf-accent-2:#8a7326; --bf-line:#2a2e38; --bf-body:#2f3440; --bf-muscle:#4b5263; }
+  .bf-root[data-bf-theme="warm"] { --bf-bg:#fff8f0; --bf-surface:#fffdf9; --bf-ink:#2a2420; --bf-muted:#6b5e56; --bf-accent:#b4443a; --bf-accent-2:#fecfab; --bf-line:#ffe6d0; --bf-body:#ffe6d0; --bf-muscle:#f3c9a8; }
+</style>
+</head>
+<body>
+<main>
+  <div class="themes">Theme:
+    <button data-theme="">Light</button><button data-theme="night">Night</button><button data-theme="warm">Warm</button>
+  </div>
+  <div id="app"></div>
+</main>
+<script type="module">
+  import { mount } from "../src/bushido.js";
+  const app = await mount(document.getElementById("app"), { title: "Bushido Fit" });
+  window.bushido = app;
+  document.querySelectorAll(".themes button").forEach((b) => b.addEventListener("click", () => {
+    if (b.dataset.theme) app.root.dataset.bfTheme = b.dataset.theme; else delete app.root.dataset.bfTheme;
+  }));
+</script>
+</body>
+</html>

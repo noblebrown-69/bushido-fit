@@ -1,0 +1,65 @@
+/* Bushido Fit theme contract. Apps override the --bf-* variables on .bf-root or an ancestor. */
+.bf-root {
+  --bf-bg: #ffffff;
+  --bf-surface: #f4f4f5;
+  --bf-ink: #18181b;
+  --bf-muted: #71717a;
+  --bf-accent: #2563eb;
+  --bf-accent-2: #93c5fd;
+  --bf-line: #e4e4e7;
+  --bf-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bf-font-display: var(--bf-font);
+  --bf-radius: 12px;
+  --bf-body: #d4d4d8;
+  --bf-muscle: #a1a1aa;
+  --bf-heat-0: #ef4444;
+  --bf-heat-1: #fdba74;
+  --bf-heat-2: #fde047;
+  --bf-heat-3: #86efac;
+  --bf-heat-4: #22c55e;
+  background: var(--bf-bg);
+  color: var(--bf-ink);
+  font: 16px/1.45 var(--bf-font);
+  box-sizing: border-box;
+}
+.bf-root *, .bf-root *::before, .bf-root *::after { box-sizing: border-box; }
+.bf-head { display: flex; align-items: center; gap: 10px; }
+.bf-title { font-family: var(--bf-font-display); margin: 0; font-size: 1.4rem; }
+.bf-logo, .bf-mascot { width: 36px; height: 36px; object-fit: contain; }
+.bf-mascot { margin-left: auto; }
+.bf-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.bf-chip {
+  font: inherit; color: var(--bf-ink); background: var(--bf-surface);
+  border: 1px solid var(--bf-line); border-radius: 999px; padding: 6px 14px; cursor: pointer;
+}
+.bf-chip[aria-pressed="true"] { background: var(--bf-accent); border-color: var(--bf-accent); color: var(--bf-bg); }
+.bf-side { margin-left: auto; }
+.bf-search {
+  font: inherit; width: 100%; padding: 8px 12px; color: var(--bf-ink);
+  background: var(--bf-surface); border: 1px solid var(--bf-line); border-radius: var(--bf-radius);
+}
+.bf-stage { display: grid; grid-template-columns: minmax(110px, 34%) 1fr; gap: 12px; margin-top: 12px; align-items: start; }
+.bf-map { position: sticky; top: 8px; }
+.bf-bodymap { display: flex; }
+.bf-bodymap svg { width: 100%; height: auto; }
+.bf-bodymap[data-side="front"] svg[data-view="back"], .bf-bodymap[data-side="back"] svg[data-view="front"] { display: none; }
+.bf-body { fill: var(--bf-body); stroke: var(--bf-bg); stroke-width: 0.15; }
+.bf-muscle { fill: var(--bf-muscle); stroke: var(--bf-bg); stroke-width: 0.15; cursor: pointer; outline: none; }
+.bf-muscle:hover, .bf-muscle:focus-visible { fill: var(--bf-accent-2); }
+.bf-muscle.bf-selected { fill: var(--bf-accent); }
+.bf-muscle[data-heat="0"] { fill: var(--bf-heat-0); }
+.bf-muscle[data-heat="1"] { fill: var(--bf-heat-1); }
+.bf-muscle[data-heat="2"] { fill: var(--bf-heat-2); }
+.bf-muscle[data-heat="3"] { fill: var(--bf-heat-3); }
+.bf-muscle[data-heat="4"] { fill: var(--bf-heat-4); }
+.bf-list h3, .bf-list h4 { font-family: var(--bf-font-display); margin: 4px 0 8px; }
+.bf-list h4 { color: var(--bf-muted); font-size: 0.95rem; margin-top: 14px; }
+.bf-ex { background: var(--bf-surface); border: 1px solid var(--bf-line); border-radius: var(--bf-radius); margin: 6px 0; }
+.bf-ex summary { cursor: pointer; padding: 10px 12px; display: flex; flex-direction: column; }
+.bf-ex-name { font-weight: 600; }
+.bf-ex-meta { color: var(--bf-muted); font-size: 0.85rem; }
+.bf-steps { margin: 0; padding: 0 12px 10px 32px; }
+.bf-steps li { margin: 4px 0; }
+.bf-ex-media { max-width: 100%; border-radius: var(--bf-radius); }
+.bf-empty { color: var(--bf-muted); }
+.bf-more { margin-top: 8px; }

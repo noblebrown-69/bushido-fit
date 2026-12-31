@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bushido Fit progression policy and per-user settings",
+  "description": "Schema only. Milestone 1 does not compute recommendations. Each app supplies its own policy; the engine holds no user's numbers.",
+  "type": "object",
+  "properties": {
+    "progression": { "$ref": "#/$defs/progression" },
+    "dropSets": { "$ref": "#/$defs/dropSets" },
+    "volume": { "$ref": "#/$defs/volume" },
+    "nutrition": { "$ref": "#/$defs/nutrition" }
+  },
+  "$defs": {
+    "progression": {
+      "description": "Load recommendations appear only where an app's policy defines them.",
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["double", "linear", "none"] },
+        "compoundReps": { "$ref": "#/$defs/range", "default": [6, 12] },
+        "isolationReps": { "$ref": "#/$defs/range", "default": [10, 15] },
+        "unknownReps": { "$ref": "#/$defs/range", "default": [8, 12] },
+        "increment": {
+          "description": "Double progression: smallest multiple of the equipment step that is at least minPct, at most maxPct unless one step is already larger.",
+          "type": "object",
+          "properties": { "minPct": { "type": "number", "default": 2.5 }, "maxPct": { "type": "number", "default": 5 } }
+        },
+        "warmup": {
+          "type": "object",
+          "properties": {
+            "noteWords": { "type": "array", "items": { "type": "string" }, "default": ["warm", "warm-up", "w", "wu"] },
+            "inferBelowPct": { "description": "A weighted set logged before the first top-weight set and under this % of it is a warm-up.", "type": "number", "default": 70 }
+          }
+        },
+        "ignoreBackoffs": { "description": "Working sets below the top weight do not count toward progression.", "type": "boolean", "default": true },
+        "missRule": {
+          "description": "Double progression: under the bottom of the range two sessions in a row -> cut load and rebuild.",
+          "type": "object",
+          "properties": { "sessions": { "type": "integer", "default": 2 }, "cutPct": { "$ref": "#/$defs/range", "default": [5, 10] } }
+        },
+        "linear": {
+          "description": "Fixed schemes such as 5x5.",
+          "type": "object",
+          "properties": {
+            "sets": { "type": "integer" },
+            "reps": { "type": "integer" },
+            "addUpper": { "type": "number", "description": "Load added to upper-body lifts after a completed session." },
+            "addLower": { "type": "number", "description": "Load added to lower-body lifts after a completed session." },
+            "failSessions": { "type": "integer", "description": "Failed sessions in a row before a cut." },
+            "failCutPct": { "type": "number" }
+          }
+        }
+      }
+    },
+    "dropSets": {
+      "description": "Per-app setting, not hardcoded in the engine.",
+      "type": "object",
+      "properties": {
+        "allowed": { "enum": ["cable", "any", "none"], "default": "cable" }
+      }
+    },
+    "volume": {
+      "type": "object",
+      "properties": {
+        "primary": { "type": "number", "default": 1.0 },
+        "secondary": { "type": "number", "default": 0.5 },
+        "countWarmups": { "type": "boolean", "default": false },
+        "dropSetCountsAsExtra": { "type": "boolean", "default": false }
+      }
+    },
+    "nutrition": {
+      "type": "object",
+      "properties": {
+        "calories": {
+          "type": "object",
+          "properties": {
+            "formula": { "const": "mifflin-st-jeor" },
+            "startFactor": { "description": "Starting estimate for a mild deficit.", "type": "number", "default": 0.9 },
+            "reviewAfterDays": { "type": "integer", "default": 14 },
+            "lossBandPctPerWeek": { "description": "Target loss band, % of body weight per week, compared with the actual rate from weigh-ins.", "$ref": "#/$defs/range", "default": [0.5, 0.75] }
+          }
+        },
+        "protein": {
+          "description": "The user's own setting; per_kg default range below.",
+          "type": "object",
+          "properties": {
+            "mode": { "enum": ["grams", "per_kg", "off"], "default": "per_kg" },
+            "grams": { "$ref": "#/$defs/range" },
+            "perKg": { "$ref": "#/$defs/range", "default": [1.6, 2.2] }
+          }
+        }
+      }
+    },
+    "range": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+  }
+}

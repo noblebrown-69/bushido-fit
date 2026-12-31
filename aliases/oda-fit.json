@@ -1,0 +1,434 @@
+{
+ "app": "oda-fit",
+ "aliases": {
+  "Bayesian Cable Curls": {
+   "id": "Lying_Cable_Curl",
+   "muscles": [
+    "biceps"
+   ],
+   "match": "close",
+   "note": "bayesian cable curl"
+  },
+  "Cable Crunches": {
+   "id": "Cable_Crunch",
+   "muscles": [
+    "abs"
+   ],
+   "match": "exact"
+  },
+  "Cable Flyes (Low-to-High)": {
+   "id": "Low_Cable_Crossover",
+   "muscles": [
+    "chest"
+   ],
+   "match": "close",
+   "note": "low-to-high cable fly"
+  },
+  "Cable Front Raises": {
+   "id": "Front_Cable_Raise",
+   "muscles": [
+    "front-delts"
+   ],
+   "match": "exact"
+  },
+  "Cable Lateral Raises": {
+   "id": "Cable_Seated_Lateral_Raise",
+   "muscles": [
+    "side-delts"
+   ],
+   "match": "close",
+   "note": "standing vs seated"
+  },
+  "Cable Lateral Raises (Behind Back)": {
+   "id": "Cable_Seated_Lateral_Raise",
+   "muscles": [
+    "side-delts"
+   ],
+   "match": "close",
+   "note": "behind-the-back variant"
+  },
+  "Cable Rope Curls": {
+   "id": "Cable_Hammer_Curls_-_Rope_Attachment",
+   "muscles": [
+    "biceps",
+    "forearms"
+   ],
+   "match": "exact"
+  },
+  "Cable Upright Row": {
+   "id": "Upright_Cable_Row",
+   "muscles": [
+    "side-delts",
+    "traps"
+   ],
+   "match": "exact"
+  },
+  "Chin-ups": {
+   "id": "Chin-Up",
+   "muscles": [
+    "lats",
+    "biceps"
+   ],
+   "match": "exact"
+  },
+  "Close Grip Bench Press": {
+   "id": "Close-Grip_Barbell_Bench_Press",
+   "muscles": [
+    "triceps",
+    "chest"
+   ],
+   "match": "exact"
+  },
+  "Close Grip Lat Pulldown (Cable)": {
+   "id": "Close-Grip_Front_Lat_Pulldown",
+   "muscles": [
+    "lats",
+    "biceps"
+   ],
+   "match": "exact"
+  },
+  "Dumbbell Front Raises": {
+   "id": "Front_Dumbbell_Raise",
+   "muscles": [
+    "front-delts"
+   ],
+   "match": "exact"
+  },
+  "Dumbbell Lateral Raises": {
+   "id": "Side_Lateral_Raise",
+   "muscles": [
+    "side-delts"
+   ],
+   "match": "exact"
+  },
+  "EZ-Bar Curls": {
+   "id": "EZ-Bar_Curl",
+   "muscles": [
+    "biceps"
+   ],
+   "match": "exact"
+  },
+  "Face Pulls": {
+   "id": "Face_Pull",
+   "muscles": [
+    "rear-delts",
+    "upper-back"
+   ],
+   "match": "exact"
+  },
+  "Flat Dumbbell Press": {
+   "id": "Dumbbell_Bench_Press",
+   "muscles": [
+    "chest",
+    "triceps"
+   ],
+   "match": "exact"
+  },
+  "Glute Ham Raises": {
+   "id": "Glute_Ham_Raise",
+   "muscles": [
+    "hamstrings",
+    "glutes"
+   ],
+   "match": "exact"
+  },
+  "Hack Squat": {
+   "id": "Hack_Squat",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "match": "exact"
+  },
+  "Hammer Curls": {
+   "id": "Hammer_Curls",
+   "muscles": [
+    "biceps",
+    "forearms"
+   ],
+   "match": "exact"
+  },
+  "Hammer Strength Decline Press": {
+   "id": "Leverage_Decline_Chest_Press",
+   "muscles": [
+    "chest",
+    "triceps"
+   ],
+   "match": "close",
+   "note": "plate-loaded machine"
+  },
+  "Hammer Strength Incline Press": {
+   "id": "Leverage_Incline_Chest_Press",
+   "muscles": [
+    "chest",
+    "front-delts",
+    "triceps"
+   ],
+   "match": "close",
+   "note": "plate-loaded machine"
+  },
+  "Hammer Strength Iso-Lateral Row": {
+   "id": "Leverage_Iso_Row",
+   "muscles": [
+    "lats",
+    "upper-back"
+   ],
+   "match": "close",
+   "note": "plate-loaded machine"
+  },
+  "Hanging Leg Raises": {
+   "id": "Hanging_Leg_Raise",
+   "muscles": [
+    "abs"
+   ],
+   "match": "exact"
+  },
+  "Hex Bar Deadlifts": {
+   "id": "Trap_Bar_Deadlift",
+   "muscles": [
+    "quads",
+    "glutes",
+    "hamstrings"
+   ],
+   "match": "exact"
+  },
+  "High-to-Low Cable Crossovers": {
+   "id": "Cable_Crossover",
+   "muscles": [
+    "chest"
+   ],
+   "match": "close",
+   "note": "high-to-low"
+  },
+  "Incline Dumbbell Curls": {
+   "id": "Incline_Dumbbell_Curl",
+   "muscles": [
+    "biceps"
+   ],
+   "match": "exact"
+  },
+  "Incline Dumbbell Flyes": {
+   "id": "Incline_Dumbbell_Flyes",
+   "muscles": [
+    "chest"
+   ],
+   "match": "exact"
+  },
+  "Incline Dumbbell Press": {
+   "id": "Incline_Dumbbell_Press",
+   "muscles": [
+    "chest",
+    "front-delts",
+    "triceps"
+   ],
+   "match": "exact"
+  },
+  "Incline Smith Machine Press": {
+   "id": "Smith_Machine_Incline_Bench_Press",
+   "muscles": [
+    "chest",
+    "front-delts",
+    "triceps"
+   ],
+   "match": "exact"
+  },
+  "Lean-Away Dumbbell Lateral Raises": {
+   "id": "Side_Lateral_Raise",
+   "muscles": [
+    "side-delts"
+   ],
+   "match": "close",
+   "note": "lean-away variant"
+  },
+  "Leg Extensions": {
+   "id": "Leg_Extensions",
+   "muscles": [
+    "quads"
+   ],
+   "match": "exact"
+  },
+  "Leg Press": {
+   "id": "Leg_Press",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "match": "exact"
+  },
+  "Lying Leg Curls": {
+   "id": "Lying_Leg_Curls",
+   "muscles": [
+    "hamstrings"
+   ],
+   "match": "exact"
+  },
+  "Machine Chest Press": {
+   "id": "Machine_Bench_Press",
+   "muscles": [
+    "chest",
+    "triceps"
+   ],
+   "match": "exact"
+  },
+  "Machine Dips": {
+   "id": "Dip_Machine",
+   "muscles": [
+    "triceps",
+    "chest"
+   ],
+   "match": "exact"
+  },
+  "Machine Lateral Raises": {
+   "id": "Side_Lateral_Raise",
+   "muscles": [
+    "side-delts"
+   ],
+   "match": "close",
+   "note": "machine vs dumbbell"
+  },
+  "Machine Shoulder Press": {
+   "id": "Machine_Shoulder_Military_Press",
+   "muscles": [
+    "front-delts",
+    "triceps"
+   ],
+   "match": "exact"
+  },
+  "Overhead Cable Tricep Extension": {
+   "id": "Cable_Rope_Overhead_Triceps_Extension",
+   "muscles": [
+    "triceps"
+   ],
+   "match": "exact"
+  },
+  "Pec Dec Rear Delt Fly": {
+   "id": "Reverse_Machine_Flyes",
+   "muscles": [
+    "rear-delts"
+   ],
+   "match": "exact"
+  },
+  "Pec Deck Flyes": {
+   "id": "Butterfly",
+   "muscles": [
+    "chest"
+   ],
+   "match": "exact"
+  },
+  "Preacher Curl Machine": {
+   "id": "Machine_Preacher_Curls",
+   "muscles": [
+    "biceps"
+   ],
+   "match": "exact"
+  },
+  "Reverse Cable Flyes": {
+   "id": "Cable_Rear_Delt_Fly",
+   "muscles": [
+    "rear-delts"
+   ],
+   "match": "exact"
+  },
+  "Romanian Deadlift (Dumbbell)": {
+   "id": "Stiff-Legged_Dumbbell_Deadlift",
+   "muscles": [
+    "hamstrings",
+    "glutes"
+   ],
+   "match": "close",
+   "note": "dumbbell RDL"
+  },
+  "Seated Cable Row": {
+   "id": "Seated_Cable_Rows",
+   "muscles": [
+    "upper-back",
+    "lats"
+   ],
+   "match": "exact"
+  },
+  "Seated Dumbbell Shoulder Press": {
+   "id": "Dumbbell_Shoulder_Press",
+   "muscles": [
+    "front-delts",
+    "triceps"
+   ],
+   "match": "exact"
+  },
+  "Seated Leg Curls": {
+   "id": "Seated_Leg_Curl",
+   "muscles": [
+    "hamstrings"
+   ],
+   "match": "exact"
+  },
+  "Single-Arm Cable Pushdowns": {
+   "id": "Triceps_Pushdown",
+   "muscles": [
+    "triceps"
+   ],
+   "match": "close",
+   "note": "single-arm"
+  },
+  "Single-Arm Cable Row": {
+   "id": "Seated_One-arm_Cable_Pulley_Rows",
+   "muscles": [
+    "lats",
+    "upper-back"
+   ],
+   "match": "exact"
+  },
+  "Skull Crushers (EZ-Bar)": {
+   "id": "EZ-Bar_Skullcrusher",
+   "muscles": [
+    "triceps"
+   ],
+   "match": "exact"
+  },
+  "Standing Calf Raises": {
+   "id": "Standing_Calf_Raises",
+   "muscles": [
+    "calves"
+   ],
+   "match": "exact"
+  },
+  "Straight Arm Pulldowns": {
+   "id": "Straight-Arm_Pulldown",
+   "muscles": [
+    "lats"
+   ],
+   "match": "exact"
+  },
+  "Tricep Cable Pushdowns": {
+   "id": "Triceps_Pushdown",
+   "muscles": [
+    "triceps"
+   ],
+   "match": "exact"
+  },
+  "Upright Cable Rows": {
+   "id": "Upright_Cable_Row",
+   "muscles": [
+    "side-delts",
+    "traps"
+   ],
+   "match": "exact"
+  },
+  "Walking Lunges (Dumbbell)": {
+   "id": "Dumbbell_Lunges",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "match": "close",
+   "note": "walking"
+  },
+  "Wide Grip Lat Pulldown (Cable)": {
+   "id": "Wide-Grip_Lat_Pulldown",
+   "muscles": [
+    "lats",
+    "biceps"
+   ],
+   "match": "exact"
+  }
+ }
+}

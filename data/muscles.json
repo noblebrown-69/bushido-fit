@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "note": "Shared muscle taxonomy. Delts are split into front, side and rear; lats, traps and upper back stay separate.",
+  "volume": { "primary": 1.0, "secondary": 0.5 },
+  "muscles": [
+    { "id": "chest", "name": "Chest", "fedb": ["chest"], "regions": ["chest-upper-left", "chest-upper-right", "chest-lower-left", "chest-lower-right"] },
+    { "id": "front-delts", "name": "Front delts", "fedb": ["shoulders"], "regions": ["shoulder-front-left", "shoulder-front-right"] },
+    { "id": "side-delts", "name": "Side delts", "fedb": ["shoulders"], "regions": ["shoulder-side-left", "shoulder-side-right"] },
+    { "id": "rear-delts", "name": "Rear delts", "fedb": ["shoulders"], "regions": ["deltoid-rear-left", "deltoid-rear-right"] },
+    { "id": "biceps", "name": "Biceps", "fedb": ["biceps"], "regions": ["biceps-left", "biceps-right"] },
+    { "id": "triceps", "name": "Triceps", "fedb": ["triceps"], "regions": ["triceps-long-left", "triceps-long-right", "triceps-lateral-left", "triceps-lateral-right"] },
+    { "id": "forearms", "name": "Forearms", "fedb": ["forearms"], "regions": ["forearm-left", "forearm-right", "forearm-flexors-left", "forearm-flexors-right", "forearm-extensors-left", "forearm-extensors-right"] },
+    { "id": "traps", "name": "Traps", "fedb": ["traps"], "regions": ["traps-upper-left", "traps-upper-right", "traps-mid-left", "traps-mid-right", "traps-lower-left", "traps-lower-right"] },
+    { "id": "lats", "name": "Lats", "fedb": ["lats"], "regions": ["lats-upper-left", "lats-upper-right", "lats-mid-left", "lats-mid-right", "lats-lower-left", "lats-lower-right"] },
+    { "id": "upper-back", "name": "Upper back", "fedb": ["middle back"], "regions": [] },
+    { "id": "lower-back", "name": "Lower back", "fedb": ["lower back"], "regions": ["lower-back-erectors-left", "lower-back-erectors-right", "lower-back-ql-left", "lower-back-ql-right", "spine"] },
+    { "id": "abs", "name": "Abs", "fedb": ["abdominals"], "regions": ["abs-upper-left", "abs-upper-right", "abs-lower-left", "abs-lower-right", "obliques-left", "obliques-right", "serratus-anterior-left", "serratus-anterior-right"] },
+    { "id": "glutes", "name": "Glutes", "fedb": ["glutes"], "regions": ["gluteus-maximus-left", "gluteus-maximus-right", "gluteus-medius-left", "gluteus-medius-right"] },
+    { "id": "quads", "name": "Quads", "fedb": ["quadriceps"], "regions": ["quads-left", "quads-right"] },
+    { "id": "hamstrings", "name": "Hamstrings", "fedb": ["hamstrings"], "regions": ["hamstrings-medial-left", "hamstrings-medial-right", "hamstrings-lateral-left", "hamstrings-lateral-right"] },
+    { "id": "adductors", "name": "Adductors", "fedb": ["adductors"], "regions": ["adductors-left", "adductors-right"] },
+    { "id": "abductors", "name": "Abductors", "fedb": ["abductors"], "regions": [] },
+    { "id": "calves", "name": "Calves", "fedb": ["calves"], "regions": ["calves-gastroc-medial-left", "calves-gastroc-medial-right", "calves-gastroc-lateral-left", "calves-gastroc-lateral-right", "calves-soleus-left", "calves-soleus-right", "tibialis-anterior-left", "tibialis-anterior-right"] },
+    { "id": "neck", "name": "Neck", "fedb": ["neck"], "regions": ["neck-left", "neck-right", "nape"] }
+  ],
+  "decorative": ["head", "face", "head-back", "hand-left", "hand-right", "hand-back-left", "hand-back-right", "foot-left", "foot-right", "foot-back-left", "foot-back-right", "knee-left", "knee-right", "knee-back-left", "knee-back-right", "elbow-left", "elbow-right", "hip-flexor-left", "hip-flexor-right"],
+  "aliases": {
+    "shoulders": ["front-delts", "side-delts", "rear-delts"],
+    "side delts": ["side-delts"], "front delts": ["front-delts"], "rear delts": ["rear-delts"],
+    "abdominals": ["abs"], "core": ["abs"], "deep core": ["abs"], "obliques": ["abs"],
+    "quadriceps": ["quads"], "legs": ["quads", "hamstrings", "glutes"],
+    "middle back": ["upper-back"], "mid-back": ["upper-back"], "lower traps": ["traps"],
+    "glute max": ["glutes"], "glute med": ["glutes", "abductors"], "posterior chain": ["glutes", "hamstrings", "lower-back"],
+    "brachialis": ["biceps"], "grip": ["forearms"], "hip flexors": ["abs"],
+    "conditioning": [], "steps": [], "balance": [], "breath control": []
+  }
+}

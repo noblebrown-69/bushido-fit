@@ -1,0 +1,178 @@
+{
+ "app": "oniko-fit",
+ "aliases": {
+  "v_squat": {
+   "id": "Hack_Squat",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "match": "close",
+   "note": "plate-loaded V-squat"
+  },
+  "iso_bench": {
+   "id": "Leverage_Chest_Press",
+   "muscles": [
+    "chest",
+    "triceps"
+   ],
+   "match": "close",
+   "note": "plate-loaded machine"
+  },
+  "iso_row": {
+   "id": "Leverage_Iso_Row",
+   "muscles": [
+    "lats",
+    "upper-back"
+   ],
+   "match": "close",
+   "note": "plate-loaded machine"
+  },
+  "iso_shoulder": {
+   "id": "Leverage_Shoulder_Press",
+   "muscles": [
+    "front-delts",
+    "triceps"
+   ],
+   "match": "close",
+   "note": "plate-loaded machine"
+  },
+  "db_sldl": {
+   "id": "Stiff-Legged_Dumbbell_Deadlift",
+   "muscles": [
+    "hamstrings",
+    "glutes"
+   ],
+   "match": "exact"
+  },
+  "goblet_squat": {
+   "id": "Goblet_Squat",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "match": "exact"
+  },
+  "pushup": {
+   "id": "Pushups",
+   "muscles": [
+    "chest",
+    "triceps"
+   ],
+   "match": "exact"
+  },
+  "db_row": {
+   "id": "One-Arm_Dumbbell_Row",
+   "muscles": [
+    "lats",
+    "upper-back"
+   ],
+   "match": "exact"
+  },
+  "db_ohp": {
+   "id": "Dumbbell_Shoulder_Press",
+   "muscles": [
+    "front-delts",
+    "triceps"
+   ],
+   "match": "exact"
+  },
+  "db_rdl": {
+   "id": "Stiff-Legged_Dumbbell_Deadlift",
+   "muscles": [
+    "hamstrings",
+    "glutes"
+   ],
+   "match": "close",
+   "note": "Romanian deadlift"
+  },
+  "band_pull_apart": {
+   "id": "Band_Pull_Apart",
+   "muscles": [
+    "rear-delts",
+    "upper-back"
+   ],
+   "match": "exact"
+  },
+  "glute_bridge": {
+   "id": "Barbell_Glute_Bridge",
+   "muscles": [
+    "glutes"
+   ],
+   "match": "close",
+   "note": "dumbbell on hips"
+  },
+  "hanging_leg_lift": {
+   "id": "Hanging_Leg_Raise",
+   "muscles": [
+    "abs"
+   ],
+   "match": "exact"
+  },
+  "calf_raise": {
+   "id": "Standing_Calf_Raises",
+   "muscles": [
+    "calves"
+   ],
+   "match": "exact"
+  },
+  "plank": {
+   "id": "Plank",
+   "muscles": [
+    "abs"
+   ],
+   "match": "exact"
+  },
+  "side_plank": {
+   "id": "Side_Bridge",
+   "muscles": [
+    "abs"
+   ],
+   "match": "exact"
+  },
+  "hip_thrust": {
+   "id": "Barbell_Hip_Thrust",
+   "muscles": [
+    "glutes"
+   ],
+   "match": "close"
+  },
+  "cable_crunch": {
+   "id": "Cable_Crunch",
+   "muscles": [
+    "abs"
+   ],
+   "match": "exact"
+  },
+  "ab_wheel": {
+   "id": "Ab_Roller",
+   "muscles": [
+    "abs"
+   ],
+   "match": "exact"
+  },
+  "leg_raise": {
+   "id": "Flat_Bench_Lying_Leg_Raise",
+   "muscles": [
+    "abs"
+   ],
+   "match": "close",
+   "note": "lying leg raise"
+  },
+  "cable_kickback": {
+   "id": "One-Legged_Cable_Kickback",
+   "muscles": [
+    "glutes"
+   ],
+   "match": "exact"
+  },
+  "back_extension": {
+   "id": "Hyperextensions_Back_Extensions",
+   "muscles": [
+    "lower-back",
+    "glutes"
+   ],
+   "match": "exact"
+  }
+ }
+}

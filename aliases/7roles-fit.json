@@ -1,0 +1,552 @@
+{
+ "app": "7roles-fit",
+ "aliases": {
+  "double-leg-rdl": {
+   "id": "Romanian_Deadlift",
+   "muscles": [
+    "hamstrings",
+    "glutes"
+   ],
+   "match": "close",
+   "note": "barbell or dumbbells"
+  },
+  "single-leg-rdl": {
+   "id": "Kettlebell_One-Legged_Deadlift",
+   "muscles": [
+    "hamstrings",
+    "glutes"
+   ],
+   "match": "close",
+   "note": "single-leg hinge"
+  },
+  "barbell-hip-thrust": {
+   "id": "Barbell_Hip_Thrust",
+   "muscles": [
+    "glutes"
+   ],
+   "match": "exact"
+  },
+  "single-leg-hip-thrust": {
+   "id": "Single_Leg_Glute_Bridge",
+   "muscles": [
+    "glutes"
+   ],
+   "match": "close",
+   "note": "shoulders on bench"
+  },
+  "decline-lunge": {
+   "id": "Elevated_Back_Lunge",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "match": "close",
+   "note": "front foot raised"
+  },
+  "cable-kickback": {
+   "id": "One-Legged_Cable_Kickback",
+   "muscles": [
+    "glutes"
+   ],
+   "match": "exact"
+  },
+  "cable-hip-abduction": {
+   "id": "Thigh_Abductor",
+   "muscles": [
+    "abductors",
+    "glutes"
+   ],
+   "match": "close",
+   "note": "cable vs machine"
+  },
+  "cable-pull-through": {
+   "id": "Pull_Through",
+   "muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "match": "exact"
+  },
+  "bulgarian-split-squat": {
+   "id": "Split_Squats",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "match": "close",
+   "note": "rear foot elevated"
+  },
+  "step-up": {
+   "id": "Dumbbell_Step_Ups",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "match": "close"
+  },
+  "goblet-squat": {
+   "id": "Goblet_Squat",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "match": "exact"
+  },
+  "hamstring-curl": {
+   "id": "Lying_Leg_Curls",
+   "muscles": [
+    "hamstrings"
+   ],
+   "match": "close",
+   "note": "leg curl machine"
+  },
+  "leg-press": {
+   "id": "Leg_Press",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "match": "exact"
+  },
+  "glute-bridge": {
+   "id": "Butt_Lift_Bridge",
+   "muscles": [
+    "glutes"
+   ],
+   "match": "exact"
+  },
+  "banded-lateral-walk": {
+   "id": "Monster_Walk",
+   "muscles": [
+    "abductors",
+    "glutes"
+   ],
+   "match": "exact"
+  },
+  "banded-abduction": {
+   "id": "Thigh_Abductor",
+   "muscles": [
+    "abductors",
+    "glutes"
+   ],
+   "match": "close",
+   "note": "band vs machine"
+  },
+  "walking-lunges": {
+   "id": "Bodyweight_Walking_Lunge",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "match": "exact"
+  },
+  "ankle-weight-kickbacks": {
+   "id": "Glute_Kickback",
+   "muscles": [
+    "glutes",
+    "abductors"
+   ],
+   "match": "close",
+   "note": "ankle weights"
+  },
+  "calf-raises": {
+   "id": "Standing_Calf_Raises",
+   "muscles": [
+    "calves"
+   ],
+   "match": "exact"
+  },
+  "air-squat": {
+   "id": "Bodyweight_Squat",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "match": "exact"
+  },
+  "one-arm-db-row": {
+   "id": "One-Arm_Dumbbell_Row",
+   "muscles": [
+    "lats",
+    "upper-back"
+   ],
+   "match": "exact"
+  },
+  "seated-cable-row": {
+   "id": "Seated_Cable_Rows",
+   "muscles": [
+    "upper-back",
+    "lats"
+   ],
+   "match": "exact"
+  },
+  "lat-pulldown": {
+   "id": "Wide-Grip_Lat_Pulldown",
+   "muscles": [
+    "lats",
+    "biceps"
+   ],
+   "match": "close",
+   "note": "grip varies"
+  },
+  "dead-hang": {
+   "id": "Scapular_Pull-Up",
+   "muscles": [
+    "forearms",
+    "lats"
+   ],
+   "match": "close",
+   "note": "hang, no pull"
+  },
+  "scapular-pulls": {
+   "id": "Scapular_Pull-Up",
+   "muscles": [
+    "traps",
+    "lats"
+   ],
+   "match": "exact"
+  },
+  "band-assisted-pull-up": {
+   "id": "Band_Assisted_Pull-Up",
+   "muscles": [
+    "lats",
+    "biceps"
+   ],
+   "match": "exact"
+  },
+  "negative-pull-up": {
+   "id": "Pullups",
+   "muscles": [
+    "lats",
+    "biceps"
+   ],
+   "match": "close",
+   "note": "negative only"
+  },
+  "inverted-row": {
+   "id": "Inverted_Row",
+   "muscles": [
+    "upper-back",
+    "lats"
+   ],
+   "match": "exact"
+  },
+  "full-pull-up": {
+   "id": "Pullups",
+   "muscles": [
+    "lats",
+    "biceps",
+    "upper-back"
+   ],
+   "match": "exact"
+  },
+  "db-shoulder-press": {
+   "id": "Dumbbell_Shoulder_Press",
+   "muscles": [
+    "front-delts",
+    "triceps"
+   ],
+   "match": "exact"
+  },
+  "db-chest-press": {
+   "id": "Dumbbell_Bench_Press",
+   "muscles": [
+    "chest",
+    "triceps"
+   ],
+   "match": "close",
+   "note": "bench or floor"
+  },
+  "push-ups": {
+   "id": "Pushups",
+   "muscles": [
+    "chest",
+    "triceps",
+    "abs"
+   ],
+   "match": "exact"
+  },
+  "lateral-raise": {
+   "id": "Side_Lateral_Raise",
+   "muscles": [
+    "side-delts"
+   ],
+   "match": "exact"
+  },
+  "biceps-curl": {
+   "id": "Dumbbell_Bicep_Curl",
+   "muscles": [
+    "biceps"
+   ],
+   "match": "close",
+   "note": "dumbbell or band"
+  },
+  "triceps": {
+   "id": "Triceps_Pushdown",
+   "muscles": [
+    "triceps"
+   ],
+   "match": "close",
+   "note": "pushdown or overhead extension"
+  },
+  "band-pull-aparts": {
+   "id": "Band_Pull_Apart",
+   "muscles": [
+    "rear-delts",
+    "upper-back"
+   ],
+   "match": "exact"
+  },
+  "arm-circles": {
+   "id": "Arm_Circles",
+   "muscles": [
+    "front-delts",
+    "side-delts"
+   ],
+   "match": "exact"
+  },
+  "plank": {
+   "id": "Plank",
+   "muscles": [
+    "abs"
+   ],
+   "match": "exact"
+  },
+  "dead-bug": {
+   "id": "Dead_Bug",
+   "muscles": [
+    "abs"
+   ],
+   "match": "exact"
+  },
+  "overhead-ab-vup": {
+   "id": "Jackknife_Sit-Up",
+   "muscles": [
+    "abs"
+   ],
+   "match": "close",
+   "note": "V-up"
+  },
+  "peloton-ride": {
+   "id": "Bicycling_Stationary",
+   "muscles": [
+    "quads"
+   ],
+   "match": "close",
+   "note": "stationary bike"
+  },
+  "adult-walk": {
+   "id": "Walking_Treadmill",
+   "muscles": [
+    "quads",
+    "calves"
+   ],
+   "match": "close",
+   "note": "walking"
+  },
+  "sloth-walk": {
+   "id": "Bodyweight_Walking_Lunge",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "match": "close",
+   "note": "slow walking lunge"
+  },
+  "swimming-laps": {
+   "id": "Swimming_Freestyle",
+   "muscles": [
+    "lats",
+    "front-delts"
+   ],
+   "match": "close",
+   "note": "laps"
+  },
+  "kick-only-swimming": {
+   "id": "Kickboard_Swimming",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "match": "close"
+  },
+  "treading-water": {
+   "id": null,
+   "muscles": [
+    "quads",
+    "front-delts"
+   ],
+   "match": "none",
+   "note": "no library match"
+  },
+  "underwater-breath": {
+   "id": null,
+   "muscles": [],
+   "match": "none",
+   "note": "breath work, not a strength movement"
+  },
+  "assisted-pull-up": {
+   "id": "Band_Assisted_Pull-Up",
+   "muscles": [
+    "lats",
+    "biceps"
+   ],
+   "match": "close",
+   "note": "machine vs band"
+  },
+  "front-raise": {
+   "id": "Front_Dumbbell_Raise",
+   "muscles": [
+    "front-delts"
+   ],
+   "match": "close",
+   "note": "dumbbell or band"
+  },
+  "hack-squat": {
+   "id": "Hack_Squat",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "match": "exact"
+  },
+  "cable-banded-squat-walk": {
+   "id": "Monster_Walk",
+   "muscles": [
+    "glutes",
+    "quads"
+   ],
+   "match": "close",
+   "note": "cable vs band"
+  },
+  "kettlebell-swing": {
+   "id": "One-Arm_Kettlebell_Swings",
+   "muscles": [
+    "glutes",
+    "hamstrings"
+   ],
+   "match": "close",
+   "note": "two-hand swing"
+  },
+  "heel-raised-squat": {
+   "id": "Barbell_Squat",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "match": "close",
+   "note": "heels raised"
+  },
+  "back-extension": {
+   "id": "Hyperextensions_Back_Extensions",
+   "muscles": [
+    "lower-back",
+    "glutes"
+   ],
+   "match": "exact"
+  },
+  "good-morning": {
+   "id": "Good_Morning",
+   "muscles": [
+    "hamstrings",
+    "glutes",
+    "lower-back"
+   ],
+   "match": "exact"
+  },
+  "reverse-lunge": {
+   "id": "Dumbbell_Rear_Lunge",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "match": "close"
+  },
+  "split-squat": {
+   "id": "Split_Squat_with_Dumbbells",
+   "muscles": [
+    "quads",
+    "glutes"
+   ],
+   "match": "close"
+  },
+  "iso-curl": {
+   "id": "Dumbbell_Bicep_Curl",
+   "muscles": [
+    "biceps"
+   ],
+   "match": "close",
+   "note": "isometric hold"
+  },
+  "hammer-curl": {
+   "id": "Hammer_Curls",
+   "muscles": [
+    "biceps",
+    "forearms"
+   ],
+   "match": "exact"
+  },
+  "tricep-kickback": {
+   "id": "Tricep_Dumbbell_Kickback",
+   "muscles": [
+    "triceps"
+   ],
+   "match": "close"
+  },
+  "side-plank": {
+   "id": "Side_Bridge",
+   "muscles": [
+    "abs"
+   ],
+   "match": "exact"
+  },
+  "superman": {
+   "id": "Superman",
+   "muscles": [
+    "lower-back",
+    "glutes"
+   ],
+   "match": "exact"
+  },
+  "cable-heel-raise": {
+   "id": "Standing_Calf_Raises",
+   "muscles": [
+    "calves"
+   ],
+   "match": "close",
+   "note": "cable load"
+  },
+  "leg-extension": {
+   "id": "Leg_Extensions",
+   "muscles": [
+    "quads"
+   ],
+   "match": "exact"
+  },
+  "inner-thigh-machine": {
+   "id": "Thigh_Adductor",
+   "muscles": [
+    "adductors"
+   ],
+   "match": "exact"
+  },
+  "outer-thigh-machine": {
+   "id": "Thigh_Abductor",
+   "muscles": [
+    "abductors",
+    "glutes"
+   ],
+   "match": "exact"
+  },
+  "iso-plie-squat": {
+   "id": "Plie_Dumbbell_Squat",
+   "muscles": [
+    "quads",
+    "glutes",
+    "adductors"
+   ],
+   "match": "close",
+   "note": "isometric hold, bodyweight"
+  }
+ }
+}
