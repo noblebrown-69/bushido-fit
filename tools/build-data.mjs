@@ -25,9 +25,9 @@ const EQUIP_ID = {
   other: "other", barbell: "barbell", cable: "cable", machine: "machine", "e-z curl bar": "ez-bar",
 };
 
-// Deltoid split (Bill): free-exercise-db tags all three heads as "shoulders".
+// Deltoid split (coach review): free-exercise-db tags all three heads as "shoulders".
 const REAR = /reverse|rear|pull apart|face pull|back fly|bent over.*raise|lying.*rear|cuban|scarecrow|external rotation/i;
-const SIDE = /lateral raise|side raise|side lateral|upright row|lateral raise/i;
+const SIDE = /lateral raise|side raise|side lateral|upright.*row/i;
 const FRONT = /front\b.*raise|delt raise|press|push|jerk|clean|thruster|arnold|front delt/i;
 function deltHeads(x) {
   const n = x.name;
@@ -55,7 +55,7 @@ const steps = {};
 for (const x of fedb) {
   const primary = mapMuscles(x.primaryMuscles, x);
   let secondary = mapMuscles(x.secondaryMuscles, x).filter((m) => !primary.includes(m));
-  // Pressing credits front delts 0.5 as a secondary muscle (Bill).
+  // Pressing credits front delts 0.5 as a secondary muscle (coach review).
   if (isPress(x) && primary.includes("chest") && !primary.includes("front-delts") && !secondary.includes("front-delts"))
     secondary.push("front-delts");
   const eq = x.equipment ?? "other";
@@ -95,12 +95,14 @@ function paths(file) {
   const re = /id:\s*"([^"]+)",\s*name:\s*"([^"]+)"[\s\S]*?path:\s*"([^"]+)"/g;
   const out = [];
   let m;
-  while ((m = re.exec(t))) out.push({ id: m[1], name: m[2], d: m[3].replace(/\s+/g, " ").trim() });
+  while ((m = re.exec(t))) out.push({ id: m[1], name: m[2], d: m[3].replace(/-?\d+\.\d+/g, (n) => String(Math.round(parseFloat(n) * 100) / 100)).replace(/\s+/g, " ").replace(/(\d)\s+(?=-)/g, "$1").trim() });
   return out;
 }
+// Path data from body-muscles, (c) 2024 Ivan Vulović, Apache-2.0. Coordinates rounded to 2 decimals.
 const front = paths("vendor-src/bm-src_data_muscles.front.ts");
 const back = paths("vendor-src/bm-src_data_muscles.back.ts");
 writeFileSync("data/bodymap.json", JSON.stringify({
+  license: "Path data from body-muscles (https://github.com/vulovix/body-muscles), Copyright 2024 Ivan Vulović, Apache-2.0. Modified: extracted from TypeScript, coordinates rounded to 2 decimals.",
   front: { viewBox: "0 0 35 93", paths: front },
   back: { viewBox: "37 0 35 93", paths: back },
 }));

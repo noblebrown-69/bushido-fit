@@ -64,7 +64,7 @@ export async function loadData(base) {
     const m = exercise.primary[0] ?? "other";
     const file = steps[m];
     if (!file) return [];
-    if (!cache.has(m)) cache.set(m, getJSON(b + file));
+    if (!cache.has(m)) cache.set(m, getJSON(b + file).catch((err) => { cache.delete(m); throw err; }));
     return (await cache.get(m))[exercise.id] ?? [];
   };
   return index;

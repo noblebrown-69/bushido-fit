@@ -44,8 +44,9 @@
 .bf-bodymap svg { width: 100%; height: auto; }
 .bf-bodymap[data-side="front"] svg[data-view="back"], .bf-bodymap[data-side="back"] svg[data-view="front"] { display: none; }
 .bf-body { fill: var(--bf-body); stroke: var(--bf-bg); stroke-width: 0.15; }
-.bf-muscle { fill: var(--bf-muscle); stroke: var(--bf-bg); stroke-width: 0.15; cursor: pointer; outline: none; }
-.bf-muscle:hover, .bf-muscle:focus-visible { fill: var(--bf-accent-2); }
+.bf-muscle { fill: var(--bf-muscle); stroke: var(--bf-bg); stroke-width: 0.15; cursor: pointer; }
+.bf-muscle:hover { fill: var(--bf-accent-2); }
+.bf-muscle:focus-visible, .bf-muscle:focus { fill: var(--bf-accent-2); stroke: var(--bf-ink); stroke-width: 0.5; }
 .bf-muscle.bf-selected { fill: var(--bf-accent); }
 .bf-muscle[data-heat="0"] { fill: var(--bf-heat-0); }
 .bf-muscle[data-heat="1"] { fill: var(--bf-heat-1); }

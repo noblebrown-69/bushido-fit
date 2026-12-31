@@ -73,8 +73,13 @@ export async function mount(container, options = {}) {
     li.addEventListener("toggle", async () => {
       if (!li.open || li.dataset.loaded) return;
       li.dataset.loaded = "1";
-      const steps = await index.stepsFor(e);
-      ol.replaceChildren(...steps.map((s) => h("li", {}, s)));
+      try {
+        const steps = await index.stepsFor(e);
+        ol.replaceChildren(...steps.map((s) => h("li", {}, s)));
+      } catch {
+        delete li.dataset.loaded;
+        ol.replaceChildren(h("li", {}, "Steps could not be loaded. Close and open to retry."));
+      }
     });
     return li;
   }

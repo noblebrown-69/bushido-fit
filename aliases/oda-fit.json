@@ -2,12 +2,12 @@
  "app": "oda-fit",
  "aliases": {
   "Bayesian Cable Curls": {
-   "id": "Lying_Cable_Curl",
+   "id": "Standing_One-Arm_Cable_Curl",
    "muscles": [
     "biceps"
    ],
    "match": "close",
-   "note": "bayesian cable curl"
+   "note": "bayesian cable curl, one arm"
   },
   "Cable Crunches": {
    "id": "Cable_Crunch",

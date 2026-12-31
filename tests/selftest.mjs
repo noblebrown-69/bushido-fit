@@ -105,7 +105,7 @@ test("theme contract defines every variable", () => {
 });
 
 test("no personal data or local paths in shipped files", () => {
-  const bad = /\/home\/|dropbox|@gmail|noblebrown|tailscale|ts\.net/i;
+  const bad = /\/home\/|dropbox|@gmail|noble|brown|tailscale|ts\.net/i;
   const walk = (d) => readdirSync(new URL("../" + d, import.meta.url), { withFileTypes: true }).flatMap((x) => (x.isDirectory() ? walk(d + x.name + "/") : [d + x.name]));
   for (const f of ["src/", "data/", "demo/", "aliases/"].flatMap((d) => (existsSync(new URL("../" + d, import.meta.url)) ? walk(d) : []))) {
     const t = readFileSync(new URL("../" + f, import.meta.url), "utf8");
