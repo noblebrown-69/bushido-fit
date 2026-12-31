@@ -31,7 +31,8 @@
 </main>
 <script type="module">
   import { mount } from "../src/bushido.js";
-  const app = await mount(document.getElementById("app"), { title: "Bushido Fit" });
+  const body = new URLSearchParams(location.search).get("body") === "female" ? "female" : "male";
+  const app = await mount(document.getElementById("app"), { title: "Bushido Fit", body });
   window.bushido = app;
   document.querySelectorAll(".themes button").forEach((b) => b.addEventListener("click", () => {
     if (b.dataset.theme) app.root.dataset.bfTheme = b.dataset.theme; else delete app.root.dataset.bfTheme;

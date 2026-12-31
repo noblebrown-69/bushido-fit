@@ -14,6 +14,7 @@ No build step, no dependencies. Ship the files as they are, including inside a W
   mount(document.getElementById("muscles"), {
     dataBase: "./bushido-fit/data/",
     slots: { mascot: "img/mascot.png" },   // optional
+    body: "female",                        // optional: "male" (default) or "female"
   });
 </script>
 ```
@@ -31,6 +32,7 @@ data/exercises.json  shared exercise index and IDs
 data/steps/          steps, one file per primary muscle, loaded on open
 data/muscles.json    shared muscle taxonomy and app muscle-word aliases
 data/bodymap.json    SVG paths, front and back
+data/bodymap-female.json  female figure, same region ids (loaded only when body is "female")
 data/policy.schema.json  progression policy and per-user settings (schema only)
 data/examples/       neutral policy examples
 aliases/             each app's exercise names -> shared IDs

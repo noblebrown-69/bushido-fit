@@ -49,12 +49,15 @@ async function getJSON(url) {
   return r.json();
 }
 
-export async function loadData(base) {
+// body: "male" (default) or "female". Both maps use the same region ids.
+export const BODIES = { male: "bodymap.json", female: "bodymap-female.json" };
+
+export async function loadData(base, { body = "male" } = {}) {
   const b = base.endsWith("/") ? base : base + "/";
   const [exercises, taxonomy, bodymap, steps] = await Promise.all([
     getJSON(b + "exercises.json"),
     getJSON(b + "muscles.json"),
-    getJSON(b + "bodymap.json"),
+    getJSON(b + (BODIES[body] ?? BODIES.male)),
     getJSON(b + "steps/manifest.json"),
   ]);
   const index = createIndex(exercises, taxonomy);

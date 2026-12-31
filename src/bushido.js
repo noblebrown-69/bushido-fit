@@ -1,11 +1,11 @@
 // Bushido Fit: mount the read-only muscle map view. Framework-free ES module.
-import { loadData, forMuscle, search, muscleName, WHERE } from "./core.js";
+import { loadData, forMuscle, search, muscleName, WHERE, BODIES } from "./core.js";
 import { createBodyMap } from "./bodymap.js";
 import { attachWorkouts } from "./workouts.js";
 
 export { attachWorkouts, defaultWorkoutName } from "./workouts.js";
 
-export { loadData, forMuscle, search, createBodyMap };
+export { loadData, forMuscle, search, createBodyMap, BODIES };
 export const VERSION = "0.1.0";
 
 const PAGE = 20;
@@ -24,10 +24,11 @@ function h(tag, attrs = {}, ...kids) {
 
 export async function mount(container, options = {}) {
   const dataBase = options.dataBase ?? new URL("../data/", import.meta.url).href;
-  const index = options.index ?? (await loadData(dataBase));
+  const body = options.body === "female" ? "female" : "male";
+  const index = options.index ?? (await loadData(dataBase, { body }));
   const state = { muscle: null, where: options.where ?? "gym", side: "front", query: "" };
 
-  const root = h("div", { class: "bf-root" });
+  const root = h("div", { class: "bf-root", "data-bf-body": body });
   if (options.theme) root.dataset.bfTheme = options.theme;
   container.appendChild(root);
 

@@ -126,3 +126,40 @@ test("add-to-workout hook is optional and host-driven", async () => {
   assert.equal(cleanName("  Push\t A \u0007 "), "Push A");
   assert.equal(cleanName("x".repeat(80)).length, 60);
 });
+
+const female = read("data/bodymap-female.json");
+
+test("female body map: same region ids as the male map, same order", () => {
+  for (const view of ["front", "back"]) {
+    assert.equal(female[view].viewBox, bodymap[view].viewBox, view);
+    assert.deepEqual(female[view].paths.map((p) => p.id), bodymap[view].paths.map((p) => p.id), view);
+    for (const p of female[view].paths) assert.ok(p.d.length > 10 && /^[Mm]/.test(p.d), `${view} ${p.id}`);
+  }
+  assert.notDeepEqual(female.front.paths.map((p) => p.d), bodymap.front.paths.map((p) => p.d));
+});
+
+test("every taxonomy muscle has a region in both bodies, front or back", () => {
+  for (const [name, map] of [["male", bodymap], ["female", female]]) {
+    const ids = new Set(["front", "back"].flatMap((v) => map[v].paths.map((p) => p.id)));
+    for (const m of taxonomy.muscles) assert.ok(m.regions.some((r) => ids.has(r)), `${name}: ${m.id}`);
+    for (const view of ["front", "back"]) assert.ok(map[view].paths.length > 0, `${name} ${view}`);
+  }
+});
+
+test("body option: male by default, female loads the female map", async () => {
+  const { BODIES } = await import("../src/core.js");
+  assert.deepEqual(BODIES, { male: "bodymap.json", female: "bodymap-female.json" });
+  const core = readFileSync(new URL("../src/core.js", import.meta.url), "utf8");
+  const mount = readFileSync(new URL("../src/bushido.js", import.meta.url), "utf8");
+  assert.match(core, /loadData\(base, \{ body = "male" \} = \{\}\)/);
+  assert.match(mount, /options\.body === "female" \? "female" : "male"/);
+  // Regenerate: the committed female map is exactly what the tool produces.
+  const { execFileSync } = await import("node:child_process");
+  const before = readFileSync(new URL("../data/bodymap-female.json", import.meta.url), "utf8");
+  try {
+    execFileSync("python3", [new URL("../tools/build-female-bodymap.py", import.meta.url).pathname]);
+    assert.equal(readFileSync(new URL("../data/bodymap-female.json", import.meta.url), "utf8"), before, "female map is stale");
+  } catch (e) {
+    if (e.code !== "ENOENT") throw e;
+  }
+});
