@@ -114,3 +114,15 @@ test("no personal data or local paths in shipped files", () => {
     assert.ok(!bad.test(t), `personal data in ${f}: ${bad.match(t)[0]}`);
   }
 });
+
+test("add-to-workout hook is optional and host-driven", async () => {
+  const src = readFileSync(new URL("../src/bushido.js", import.meta.url), "utf8");
+  const wk = readFileSync(new URL("../src/workouts.js", import.meta.url), "utf8");
+  assert.match(src, /options\.workouts && typeof options\.workouts\.addExercise === "function" \? attachWorkouts/);
+  assert.match(src, /if \(wk\) li\.append/);
+  for (const m of ["listWorkouts", "createWorkout", "addExercise"]) assert.ok(wk.includes(m), m);
+  const { defaultWorkoutName, cleanName } = await import("../src/workouts.js");
+  assert.equal(defaultWorkoutName(new Date(2026, 0, 5)), "2026-01-05 - Workout");
+  assert.equal(cleanName("  Push\t A \u0007 "), "Push A");
+  assert.equal(cleanName("x".repeat(80)).length, 60);
+});

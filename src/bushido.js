@@ -1,6 +1,9 @@
 // Bushido Fit: mount the read-only muscle map view. Framework-free ES module.
 import { loadData, forMuscle, search, muscleName, WHERE } from "./core.js";
 import { createBodyMap } from "./bodymap.js";
+import { attachWorkouts } from "./workouts.js";
+
+export { attachWorkouts, defaultWorkoutName } from "./workouts.js";
 
 export { loadData, forMuscle, search, createBodyMap };
 export const VERSION = "0.1.0";
@@ -53,6 +56,9 @@ export async function mount(container, options = {}) {
   stage.append(mapBox, list);
   root.append(stage);
 
+  // Optional host hook: "Add to workout" appears only when the host passes an adapter.
+  const wk = options.workouts && typeof options.workouts.addExercise === "function" ? attachWorkouts(root, options.workouts) : null;
+
   const map = createBodyMap(mapBox, {
     bodymap: index.bodymap,
     regionToMuscle: index.regionToMuscle,
@@ -70,6 +76,7 @@ export async function mount(container, options = {}) {
     const ol = h("ol", { class: "bf-steps" }, h("li", {}, "…"));
     li.append(ol);
     if (kind === "secondary") li.append(h("p", { class: "bf-ex-meta" }, `Also works: ${e.primary.map((m) => muscleName(index, m)).join(", ")}`));
+    if (wk) li.append(h("div", { class: "bf-wt-row" }, wk.button(e)));
     li.addEventListener("toggle", async () => {
       if (!li.open || li.dataset.loaded) return;
       li.dataset.loaded = "1";

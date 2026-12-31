@@ -64,3 +64,51 @@
 .bf-ex-media { max-width: 100%; border-radius: var(--bf-radius); }
 .bf-empty { color: var(--bf-muted); }
 .bf-more { margin-top: 8px; }
+
+/* Optional "Add to workout" (only rendered when the host passes a workouts adapter). */
+.bf-wt-chip {
+  display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 2px; min-height: 36px;
+  padding: 6px 12px; border: 1px dashed var(--bf-line); border-radius: var(--bf-radius);
+  background: var(--bf-surface); color: var(--bf-muted); font: inherit; font-size: .85rem; cursor: pointer;
+}
+.bf-wt-chip.bf-wt-on { border-style: solid; color: var(--bf-ink); }
+.bf-wt-chip.bf-wt-on .bf-wt-chip-text { color: var(--bf-accent); font-weight: 600; }
+.bf-wt-row { padding: 0 12px 12px; }
+.bf-wt-add { border-color: var(--bf-accent); color: var(--bf-accent); min-height: 40px; }
+.bf-wt-sheet {
+  position: fixed; inset: 0; z-index: 1100; display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(0,0,0,.55); padding: 12px;
+}
+.bf-wt-box {
+  width: 100%; max-width: 480px; max-height: 85vh; overflow: auto; box-sizing: border-box;
+  background: var(--bf-surface); color: var(--bf-ink); border: 1px solid var(--bf-line);
+  border-radius: var(--bf-radius); padding: 14px;
+}
+.bf-wt-title { margin: 0 0 10px; font-family: var(--bf-font-display); }
+.bf-wt-items { display: flex; flex-direction: column; gap: 6px; }
+.bf-wt-group { margin: 8px 0 0; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--bf-muted); }
+.bf-wt-item {
+  text-align: left; min-height: 44px; padding: 10px 12px; font: inherit; cursor: pointer;
+  background: var(--bf-bg); color: var(--bf-ink); border: 1px solid var(--bf-line); border-radius: var(--bf-radius);
+}
+.bf-wt-item.bf-wt-cur { border-color: var(--bf-accent); color: var(--bf-accent); }
+.bf-wt-item.bf-wt-new { margin: 0 0 8px; border-style: dashed; color: var(--bf-accent); font-weight: 600; }
+.bf-wt-cancel { margin-top: 10px; }
+.bf-wt-form { display: flex; flex-direction: column; gap: 6px; }
+.bf-wt-label { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--bf-muted); }
+.bf-wt-name {
+  min-height: 44px; padding: 8px 10px; font: inherit; font-size: 1rem; box-sizing: border-box;
+  background: var(--bf-bg); color: var(--bf-ink); border: 1px solid var(--bf-line); border-radius: var(--bf-radius);
+}
+.bf-wt-hint { margin: 0; font-size: .78rem; color: var(--bf-muted); }
+.bf-wt-actions { display: flex; gap: 8px; margin-top: 6px; }
+.bf-wt-actions .bf-wt-cancel { margin-top: 0; }
+.bf-wt-create { border-color: var(--bf-accent); color: var(--bf-accent); }
+.bf-wt-toast {
+  position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  z-index: 1200; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 24px);
+  padding: 10px 14px; background: var(--bf-surface); color: var(--bf-ink);
+  border: 1px solid var(--bf-accent); border-radius: var(--bf-radius); box-shadow: 0 4px 18px rgba(0,0,0,.4);
+}
+.bf-wt-toast[hidden] { display: none; }
+.bf-wt-toast-btn { background: none; border: 0; color: var(--bf-accent); font: inherit; font-weight: 700; cursor: pointer; padding: 4px 6px; }
